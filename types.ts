@@ -8,7 +8,7 @@ export type Analysis = {
 };
 
 export type SystemContext = {
-  snapshot: any | null;
+  snapshot: unknown;
   events: Array<Record<string, any>>;
 };
 

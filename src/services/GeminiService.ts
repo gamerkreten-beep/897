@@ -1,5 +1,5 @@
 export async function askGemini(prompt: string): Promise<string> {
-  const apiKey = (process.env.GEMINI_API_KEY as string) || '';
+  const apiKey = process.env.GEMINI_API_KEY || '';
   if (!apiKey) {
     console.warn('GEMINI_API_KEY is not configured. Returning placeholder response.');
     return 'No response (GEMINI_API_KEY missing)';

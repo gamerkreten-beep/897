@@ -10,112 +10,68 @@ Ovo je vizija za META HIBRID: spoj **SlavkoKernel™**, **SlavkoScore™**, **v0
     -   Ostaje *srcem* sustava: orkestracija modula, CI/CD, real-time pipelines.
     -   Dodaje mu se **adapter sloj** za v0.dev API-je i Vercel edge funkcije → instant skaliranje i globalna distribucija.
 
--   **SlavkoScore™ (Evaluacijski motor)**
     -   Postaje *decision layer*: scoring, evaluacija i feedback loop.
     -   Integrira se s **Gemini LLM-om** za semantičku analizu i prediktivno ponderiranje.
     -   Fibonacci sekvence koristi kao **weighting schema** za scoring (npr. 1,1,2,3,5,8 → ponderi za feature prioritizaciju ili scoring decay).
 
--   **v0.dev + Vercel**
-    -   v0.dev generira **UI komponente** i prototipe → SlavkoKernel ih orkestrira u real-time.
-    -   Deploy na Vercel edge → globalno, instantno, s CI/CD hookovima.
-    -   Sučelje postaje **živ organizam**: svaki commit = nova verzija dostupna korisnicima.
-
 -   **Gemini (AI sloj)**
     -   Radi kao *meta-orakl*: interpretira inpute, predlaže optimizacije, generira sadržaj.
     -   SlavkoScore ga evaluira, Kernel orkestrira, a v0.dev/Vercel prikazuje.
-
 ---
 
 ## 🎛️ META Sučelje (Frontline Experience)
 
--   **Command Canvas**: centralni dashboard gdje se Kernel, Score i Gemini spajaju.
+
 -   **Fibonacci vizualizacija**: spirala kao interaktivni UI element → prikazuje scoring, prioritete i tokove.
 -   **Real-time AI Copilot**: Gemini + SlavkoScore feedback u boji (zelena = optimalno, crvena = refaktoriraj).
 -   **Drag-and-drop v0.dev komponente**: instantno generirane, ali orkestrirane Kernel logikom.
 -   **Ceremonijalni Deployment Ritual**: svaki deploy na Vercel = animacija spiralnog rasta (Fibonacci spirala koja se širi preko ekrana).
 
----
 
 ## 🚀 Mitologija META HIBRIDA
 
 > “Na hrpi starog hardvera, iz Zagreba, rodio se hibrid koji je spojio matematičku eleganciju Fibonaccija, AI snagu Geminija, orkestraciju SlavkoKernela i evaluaciju SlavkoScorea. Vercel i v0.dev bili su samo lansirna rampa. META HIBRID nije bio alat — bio je **pokret**.”
 
----
-##  Kôdni Blueprint (Razrada)
-
 ```typescript
 import { GoogleGenAI, Type } from "@google/genai";
 
 // --- Interfaces & Types ---
-
 export interface AIAnalysisResult {
-  intent: string;
   complexity: number;
   recommendedComponents: string[];
-  potentialChallenges: string[];
-}
 
 export interface ScoringResult {
   overallScore: number;
   subscores: {
-    performance: number;
     accessibility: number;
-    innovation: number;
   };
-}
 
 type MetaHybridConfig = {
-  apiKeys: {
     gemini: string;
-    vercel: string;
     v0dev: string;
-  };
   scoringThresholds: {
     innovationFactor: number;
     performanceScore: number;
     safetyIndex: number;
-  };
 };
 
 // --- Fibonacci Weighting Strategy ---
 // src/strategies/FibonacciWeightingStrategy.ts
 
-export class FibonacciWeightingStrategy {
-  private fibonacciSequence = [1, 1, 2, 3, 5, 8, 13, 21];
 
-  calculateWeight(index: number): number {
-    return this.fibonacciSequence[
-      Math.min(index, this.fibonacciSequence.length - 1)
-    ];
-  }
-
-  computeAdaptiveWeight(scoringMetrics: Record<string, number>): number {
     const entries = Object.entries(scoringMetrics);
     if (entries.length === 0) return 0;
-    
-    const weightedScore = entries.reduce((acc, [, value], index) => {
-        const weight = this.calculateWeight(index);
-        return acc + (value * weight);
-      }, 0);
 
-    return weightedScore / entries.length;
   }
 }
 
 
-// --- Core Services & Adapters ---
 
 // src/services/GeminiService.ts
-export class GeminiService {
   private ai: GoogleGenAI;
 
-  constructor(apiKey: string) {
     this.ai = new GoogleGenAI({ apiKey });
-  }
-
-  async analyzePrompt(prompt: string): Promise<AIAnalysisResult> {
     const enhancedPrompt = this.enhancePromptContext(prompt);
-    
     try {
       const response = await this.ai.models.generateContent({
         model: 'gemini-2.5-flash',
@@ -134,25 +90,15 @@ export class GeminiService {
             }
         }
       });
-      
       return JSON.parse(response.text) as AIAnalysisResult;
     } catch (error) {
-      console.error("Gemini Analysis Error:", error);
       throw new Error("AI Analysis Failed");
-    }
   }
-
   private enhancePromptContext(prompt: string): string {
     return `
-      Advanced Contextual Analysis:
       - Analyze the following prompt with maximum depth.
       - Provide structured, actionable insights.
-      - Consider architectural complexity, UI/UX principles.
-      
-      Original Prompt: ${prompt}
-      
       Respond with a JSON object with these keys: "intent", "complexity" (0-10), "recommendedComponents", "potentialChallenges".
-    `;
   }
 }
 
@@ -223,23 +169,15 @@ export class V0DevAdapter {
 // src/scoring/SlavkoScoreEngine.ts
 export class SlavkoScoreEngine {
   evaluateAnalysis(
-    analysis: AIAnalysisResult, 
     options: {
       weightingStrategy: FibonacciWeightingStrategy;
       thresholds: any;
     }
   ): ScoringResult {
-    const subscores = {
       performance: this.calculatePerformanceScore(analysis),
       accessibility: this.calculateAccessibilityScore(analysis),
       innovation: this.calculateInnovationScore(analysis)
-    };
-
-    const weightedScore = options.weightingStrategy.computeAdaptiveWeight(subscores);
-
-    return {
       overallScore: weightedScore,
-      subscores
     };
   }
 
@@ -263,15 +201,9 @@ export class MetaHybridKernel {
   private geminiService: GeminiService;
   private scoringEngine: SlavkoScoreEngine;
   private v0DevAdapter: V0DevAdapter;
-  private weightingStrategy: FibonacciWeightingStrategy;
-
-  constructor(private config: MetaHybridConfig) {
     this.geminiService = new GeminiService(config.apiKeys.gemini);
     this.scoringEngine = new SlavkoScoreEngine();
-    this.v0DevAdapter = new V0DevAdapter(config.apiKeys.v0dev, config.apiKeys.vercel);
-    this.weightingStrategy = new FibonacciWeightingStrategy();
   }
-
   async orchestrateIntelligentWorkflow(prompt: string) {
     const initialAnalysis = await this.geminiService.analyzePrompt(prompt);
 
@@ -293,7 +225,6 @@ export class MetaHybridKernel {
 
   private async iterativeRefinement(
     components: any[],
-    scoringResult: ScoringResult
   ): Promise<any[]> {
     const refinementCycles = 1; // Simplified for clarity
     let currentComponents = components;
@@ -392,7 +323,7 @@ Otvorite http://localhost:3000
 
 ```pwsh
 npm run web:build
-npm run web:preview
+
 ```
 
 ### Dokumentacija
