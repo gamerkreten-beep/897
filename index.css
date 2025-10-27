@@ -1,0 +1,6 @@
+/* Keep this file minimal so it doesn't override the dark cockpit theme in index.html */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  /* Do NOT set background or color here; they are defined in index.html */
+}

@@ -372,3 +372,29 @@ async function demonstrateMETAHybridWorkflow() {
 2.  Dodati napredno logiranje
 3.  Kreirati testove za svaku komponentu
 4.  Implementirati monitoring i telemetriju
+
+---
+
+## One-CLI Shell
+
+Minimalni Vite + React frontend za rituale i AI agente.
+
+### Pokretanje
+
+```pwsh
+npm install
+npm run web:dev
+```
+
+Otvorite http://localhost:3000
+
+### Build
+
+```pwsh
+npm run web:build
+npm run web:preview
+```
+
+### Dokumentacija
+
+Vidi `.github/copilot-instructions.md` za AI agent integraciju.
